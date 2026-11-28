@@ -9,4 +9,37 @@ async function listar(req, res, next) {
     }
 }
 
-module.exports = { listar };
+async function obtener(req, res, next) {
+    try {
+        res.json({ producto: await servicio.obtener(req.id) });
+    } catch (error) {
+        next(error);
+    }
+}
+
+async function crear(req, res, next) {
+    try {
+        res.status(201).json({ producto: await servicio.crear(req.datos) });
+    } catch (error) {
+        next(error);
+    }
+}
+
+async function actualizar(req, res, next) {
+    try {
+        res.json({ producto: await servicio.actualizar(req.id, req.datos) });
+    } catch (error) {
+        next(error);
+    }
+}
+
+async function eliminar(req, res, next) {
+    try {
+        await servicio.eliminar(req.id);
+        res.json({ mensaje: 'Producto eliminado' });
+    } catch (error) {
+        next(error);
+    }
+}
+
+module.exports = { listar, obtener, crear, actualizar, eliminar };

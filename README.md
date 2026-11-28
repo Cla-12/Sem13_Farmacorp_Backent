@@ -1,4 +1,4 @@
-# FarmaCorp Backend · Semanas 13 y 14
+# FarmaCorp Backend · Semanas 13, 14 y 15
 
 API individual en Node.js y Express para consultar el catálogo de FarmaSalud Perú en PostgreSQL (Neon).
 
@@ -16,6 +16,24 @@ API individual en Node.js y Express para consultar el catálogo de FarmaSalud Pe
 | `GET /api/salud` | Confirma que Express responde. Funciona antes de configurar Neon. |
 | `GET /api/productos` | Lista el catálogo en JSON. |
 | `GET /api/productos?q=panadol&categoria=libre` | Filtra por nombre y categoría. Ambos filtros son opcionales. |
+| `GET /api/productos/:id` | Detalle de un producto. 404 si no existe, 400 si el id no es válido. |
+| `POST /api/auth/login` | Recibe `correo` y `contrasena`. 200 con `token`, 401 si son incorrectos, 400 si faltan. |
+| `POST /api/productos` | Crea un producto. Requiere token de administrador o empleado (401 sin token, 403 con otro rol). |
+| `PUT /api/productos/:id` | Actualiza un producto. Mismos permisos. |
+| `DELETE /api/productos/:id` | Elimina un producto. Mismos permisos. |
+| `GET /api/clientes` | Lista clientes. Requiere token de administrador o empleado. |
+| `POST /api/clientes` | Crea un cliente (`nombre`, `correo`, `telefono` opcional). 400 con datos inválidos, 409 si el correo ya existe. |
+
+Las rutas protegidas reciben el token en el encabezado `Authorization: Bearer <token>`.
+
+## Preparar el login y los clientes (semana 15)
+
+1. En el editor SQL de Neon ejecuta `sql/seguridad.sql`. Crea las tablas `farmacorp_usuarios` y `farmacorp_clientes`.
+2. Agrega en tu `.env` una línea `JWT_SECRET=` con una frase larga y propia. Es la clave que firma los tokens; no se sube a GitHub.
+3. Crea los usuarios de prueba. La contraseña se guarda cifrada con bcrypt:
+   `node scripts/crear-usuario.js "Tu Nombre" admin@correo.com TuClave administrador`
+   `node scripts/crear-usuario.js "Cliente Prueba" cliente@correo.com OtraClave cliente`
+4. En Render agrega la variable `JWT_SECRET` (junto a `DATABASE_URL` y `DB_SSL`) y vuelve a desplegar.
 
 ## Recorrido para la demostración
 
